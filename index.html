@@ -1,0 +1,320 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;700&family=Lora&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;font-family:Outfit,sans-serif}
+#stage,.scene{position:fixed;inset:0;overflow:hidden}.scene{animation:in .6s both}@keyframes in{from{opacity:0}}
+.dark{background:#050507;color:#fff}.light{background:#f4f4f5;color:#222}.hide{position:absolute;width:0;height:0;visibility:hidden}
+.missing{background:#cfd0d4}
+.panel{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#d8283c 0 6px,#a8142a 6px 10px);box-shadow:0 0 60px #000}.pl{left:0}.pr{right:0}
+.glow{display:grid;place-items:center;background:radial-gradient(ellipse at 40% 20%,#2a2a33,#050507 70%)}
+.big{font-size:clamp(7rem,28vw,20rem);font-weight:700;text-shadow:0 0 50px #fff6}
+.balloon{position:absolute;width:9vw;height:12vw;border-radius:50%;top:0}.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8vw;background:#fff6}
+.letters{position:absolute;bottom:10%;display:flex;font-size:clamp(1.4rem,4vw,3rem);font-weight:600}
+.h{position:absolute;left:6vw;top:22%;max-width:30vw;z-index:2}.h1{font-size:clamp(2rem,5vw,4.4rem);line-height:1;font-weight:300}.h1.b{font-weight:700}.h1.o{font-weight:700;color:#f28a1e}
+.h p{font-size:clamp(.65rem,1vw,.9rem);color:#777;margin-top:1.2rem;line-height:1.5}
+.journey{position:absolute;left:0;right:0;top:15%;height:75%}.tile{position:absolute;width:5.4vw;aspect-ratio:1;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px #0003;filter:grayscale(.85)}
+.pol{position:absolute;width:13vw;min-width:96px;background:#fff;padding:.6vw .6vw 0;box-shadow:0 8px 20px #0003}.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pol em{display:block;font:italic .8rem Lora,serif;text-align:center;padding:.5rem 0}.pin{position:absolute;right:-6px;top:-8px;width:16px;height:16px;border-radius:50%;background:#e8365d;box-shadow:0 2px 4px #0005;z-index:2}
+.note{position:absolute;left:50%;top:55%;transform:translateX(-50%);background:#0b0b0d;color:#fff;font:.85rem Lora,serif;padding:1rem 1.2rem;max-width:300px;border-radius:4px;animation:in .5s both}
+.persp{perspective:1800px;display:grid;place-items:center}.book{position:relative;width:min(34vw,300px);min-width:200px;aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(8deg)}
+.base,.leaf{position:absolute;inset:0}.leaf{transform-origin:left center;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;box-shadow:0 10px 40px #0008}.k{transform:rotateY(180deg)}.face img,.base img{width:100%;height:100%;object-fit:cover;display:block}
+.stars{background:radial-gradient(#fff3 1px,transparent 1.5px) 0 0/60px 60px,#02020a}.fp{position:absolute;border:4px solid #fff;box-shadow:0 20px 40px #000a;object-fit:cover;aspect-ratio:3/4}
+.fade{position:absolute;inset:0;opacity:0;background:linear-gradient(100deg,#e8506a,#c6a0e0 60%,#5a6fd6)}
+.chatbg{background:linear-gradient(100deg,#e8506a,#d8a8dc 50%,#5a6fd6);display:grid;place-items:center}
+.phone{width:min(86vw,340px);height:min(90vh,700px);background:#0c0c0e;border:6px solid #222;border-radius:44px;color:#fff;display:flex;flex-direction:column;padding:1.6rem 1rem 1rem;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000}
+.phone header{display:flex;flex-direction:column;padding:1rem 0;border-bottom:1px solid #222}.phone small{color:#8b8b95}
+.msgs{flex:1;display:flex;flex-direction:column;gap:.6rem;padding-top:1rem;overflow:hidden}.day{align-self:center;font-size:.7rem;color:#8b8b95}
+.bub{align-self:flex-end;max-width:80%;padding:.6rem .9rem;border-radius:16px;background:linear-gradient(135deg,#ffd98a,#ffb867);color:#2a1a00;box-shadow:0 0 22px #ffb86788;font-size:.85rem;animation:pop .4s both}@keyframes pop{from{transform:scale(.7) translateY(10px);opacity:0}}
+.input{display:flex;justify-content:space-between;align-items:center;background:#17171a;border-radius:22px;padding:.5rem .6rem .5rem 1rem;color:#8b8b95;font-size:.85rem}.input i{width:28px;height:28px;border-radius:50%;background:#f5a24a}
+@media(max-width:700px){.h{max-width:60vw;top:10%}.tile{width:9vw}.pol{width:26vw}.book{width:60vw}}
+
+#ui{position:fixed;inset:0;pointer-events:none;z-index:100}
+#ui button{pointer-events:auto;font:600 .95rem Outfit,sans-serif;border:0;cursor:pointer;color:#fff;animation:in .6s both}
+.nx{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.8rem 2rem;border-radius:30px;background:linear-gradient(135deg,#f5a24a,#e8506a);box-shadow:0 6px 24px #e8506a66}
+.nb{position:absolute;left:16px;top:max(16px,env(safe-area-inset-top));padding:.5rem 1rem;border-radius:20px;background:#0006;backdrop-filter:blur(6px)}
+.hint{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:.9rem;letter-spacing:.12em;opacity:.7;animation:pulse 2.2s infinite;pointer-events:none}
+.light .hint{color:#555}@keyframes pulse{50%{opacity:.25}}
+#cv{position:absolute;inset:0;pointer-events:none}.numwrap{position:absolute;inset:0;display:grid;place-items:center}.numwrap>*{grid-area:1/1}
+.n2{opacity:0;animation:glow 2.4s infinite}@keyframes glow{50%{text-shadow:0 0 100px #ffb347cc}}
+.burn{-webkit-mask-image:linear-gradient(to top,transparent var(--m,-20%),#000 calc(var(--m,-20%) + 18%));mask-image:linear-gradient(to top,transparent var(--m,-20%),#000 calc(var(--m,-20%) + 18%))}
+.hb{position:absolute;left:0;right:0;bottom:17%;text-align:center}.hbt{font-size:clamp(1.3rem,5vw,3.2rem);letter-spacing:.28em;font-weight:300}.hbl{display:inline-block;opacity:0}
+.hbn{font:italic clamp(1.2rem,3vw,2rem) Lora,serif;color:#f28a1e;margin-top:.6rem;opacity:0}
+.tile{cursor:pointer;filter:grayscale(1);transition:filter .9s ease,scale .6s cubic-bezier(.2,.8,.2,1),box-shadow .9s;animation:tin .5s backwards;animation-delay:calc(var(--i)*60ms + .4s)}
+@keyframes tin{from{scale:0;opacity:0}}.tile.on{filter:grayscale(0);scale:1.7;z-index:5;box-shadow:0 0 30px #f28a1ecc}
+@media(max-width:700px){.tile.on{scale:2.3}}
+.room{touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 40%,#1c1620,#050507 75%)}.room:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000b);pointer-events:none}
+.cam{position:absolute;inset:0}.cyl{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.floor{position:absolute;left:50%;top:50%;border-radius:50%;background:radial-gradient(#3a2a3a,#0a0810 65%)}
+.rp{position:absolute;left:0;top:0;background:#fff;padding:7px 7px 0;box-shadow:0 0 0 1px #0004,0 12px 30px #000c;backface-visibility:hidden}
+.rp img{width:100%;height:calc(100% - 30px);object-fit:cover;display:block;pointer-events:none}.rp em{display:block;text-align:center;font:italic .72rem Lora,serif;color:#333;line-height:30px;pointer-events:none}
+.lb{position:fixed;inset:0;z-index:90;background:#000d;display:none;place-items:center;text-align:center;color:#fff;font:italic 1rem Lora,serif;cursor:pointer}.lb.show{display:grid;animation:in .3s both}
+.lb img{max-width:90vw;max-height:78vh;border:8px solid #fff;box-shadow:0 20px 60px #000}.lb p{margin-top:1rem}
+.book{transform:none}.back{background:linear-gradient(90deg,#1b1b20,#2c2c33)}.ground{position:absolute;left:50%;top:50%;width:46vw;height:60px;margin:min(24vw,190px) 0 0 -23vw;background:radial-gradient(#000a,transparent 70%)}
+.sh{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#000b,#0000 70%)}.persp{touch-action:pan-y;cursor:pointer}
+.tile{width:calc(5.4vw*var(--k,1))}@media(max-width:700px){.tile{width:calc(9vw*var(--k,1))}}</style>
+<!-- ===== MUSIC PLAYER STYLES (NEW) ===== -->
+<style>
+#mp{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:110}
+#mpb{display:flex;align-items:center;gap:.6rem;max-width:min(62vw,260px);padding:5px 14px 5px 5px;border:0;border-radius:40px;cursor:pointer;color:#fff;font:600 .8rem Outfit,sans-serif;background:#0008;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px #0006,0 0 0 1px #ffffff22;transition:box-shadow .4s}
+#mpb:hover,#mp.on #mpb{box-shadow:0 6px 28px #e8506a66,0 0 0 1px #f5a24a88}
+.mpd{flex:none;width:38px;height:38px;border-radius:50%;background:conic-gradient(#fff0 0 20%,#fff3 25%,#fff0 30% 70%,#fff3 75%,#fff0 80%),radial-gradient(circle,#e8506a 0 16%,#0b0b0d 17% 20%,transparent 21%),repeating-radial-gradient(#15151a 0 2px,#2a2a32 3px 4px);box-shadow:0 0 0 2px #0008;animation:mpspin 4s linear infinite;animation-play-state:paused}
+#mp.on .mpd{animation-play-state:running}@keyframes mpspin{to{transform:rotate(360deg)}}
+.mpt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpi{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f5a24a,#e8506a)}
+.mpi:after{content:"";position:absolute;inset:8px 8px 8px 10px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+#mp.on .mpi:after{inset:8px;clip-path:none;background:linear-gradient(90deg,#fff 0 36%,transparent 36% 64%,#fff 64%)}
+@media(max-width:700px){#mpb{max-width:58vw;font-size:.72rem}.mpd{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.mpd{animation:none}}
+</style>
+</head>
+<body><div id="stage"></div><div id="ui"></div>
+<!-- ===== MUSIC PLAYER (NEW) ===== -->
+<!-- ========== ADD YOUR MUSIC FILE HERE ========== -->
+<!-- Replace the filename below with your own MP3 filename -->
+<!-- Example: assets/music/our-song.mp3 -->
+<!-- ============================================== -->
+<!-- Put your MP3 in the folder "assets/music/" (create it next to index.html, beside "assets/photos"). -->
+<audio id="bgm" src="assets/music/birthday song.mpeg" preload="none" loop></audio>
+<div id="mp" role="group" aria-label="Music player"><button id="mpb" type="button" aria-label="Play music" aria-pressed="false"><span class="mpd"></span><span class="mpt">Our Special Song ❤️</span><span class="mpi"></span></button></div>
+<!-- ===== END MUSIC PLAYER HTML ===== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="photos.js"></script>
+<script>
+/* ========= YAHAN APNA TEXT BADLO ========= */
+const CFG = {
+  name: 'Shraddhu', ageFrom: 20, ageTo: 21, floatingWords: 'Happy Birthday',
+  blurb: 'Wishing you many many returns of the day meri pyaari si jaan.',
+  wallNote: 'Aj ka din sirf apka h madam ji.',
+  captions: ['Gadhi','Chashmish','Sukhi lakdi','Pyari bacchi','Panditain','kucchu pucchu','meri buddhi','surfiri'],
+  chat: { contact: 'My love ❤️', status: 'iMessage · online now', day: 'Today 5:31 PM',
+          messages: ['🙄👈🏻 iska mtlb yaad hai na hehe', 'Bhagwan kre tm hamesha khush khush raho kabhi zara sa bhi dukhi na ho tm aur itni itniiiiii zyda progress kro ki merko kaam waam na krna pade hehe.', 'I Love you ,i really love you very very much jaaana .....ajj hi nhi saal ke 365 days mera pyar hrr roz apke liye badhta hi jayega ♥️😘😘😘😘♥️😘😘😘😘♥️😘😘😘😘♥️😘😘😘😘'], hint: 'iMessage' },
+  // (ab koi auto-timer nahi: sab kuch tap/button se chalta hai)
+  dur: { curtain: 2500, countdown: 6500, landing: 8000, wall: 9000, scrapbook: 8500, floating: 5000 }
+};
+/* Photos: assets/photos/photo1.jpg ... photo12.jpg | assets/scrapbook/cover.jpg, page1.jpg ... page5.jpg */
+/* ========================================= */
+const PH = (window.PHOTOS && window.PHOTOS.length) ? window.PHOTOS : null;   // photos.js se aati hain (make-photos.js banati hai)
+const NP = PH ? PH.length : 12;
+const P = i => PH ? PH[(i - 1) % PH.length] : `assets/photos/photo${i}.jpg`, S = n => `assets/scrapbook/${n}.jpg`;
+const im = (src, cls = '', st = '') => `<img class="${cls}" src="${src}" style="${st}" draggable="false" onerror="this.removeAttribute('src');this.classList.add('missing')">`;
+const $ = id => document.getElementById(id), stage = $('stage'), ui = $('ui');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (RM) gsap.globalTimeline.timeScale(20);
+let cleanup = [], cur = -1, lock = false;
+const show = html => { gsap.globalTimeline.clear(); stage.innerHTML = html; };
+function ctl(label, fn) {   // Back + Continue buttons
+  ui.innerHTML = (cur > 1 ? '<button class="nb" id="bk2">‹ Back</button>' : '') + (label ? `<button class="nx" id="nx">${label}</button>` : '');
+  if ($('bk2')) $('bk2').onclick = () => go(cur - 1);
+  if ($('nx')) $('nx').onclick = fn || (() => go(cur + 1));
+}
+function go(i) {            // lock stops double taps from firing two scenes
+  if (lock || i < 0 || i >= order.length) return;
+  lock = true; cleanup.forEach(f => f()); cleanup = []; cur = i; order[i]();
+  setTimeout(() => lock = false, 700);
+}
+
+function curtain() {
+  show('<div class="scene dark" id="cur"><div class="panel pl"></div><div class="panel pr"></div><div class="hint">Tap to open</div></div>');
+  ctl(null); let done = 0;
+  $('cur').onclick = () => { if (done) return; done = 1;
+    gsap.to('.hint', {opacity: 0, duration: .3});
+    gsap.to('.pl', {xPercent: -100, duration: 1.6, ease: 'power3.inOut'});
+    gsap.to('.pr', {xPercent: 100, duration: 1.6, ease: 'power3.inOut', onComplete: () => go(1)}); };
+}
+
+function opening() {
+  show(`<div class="scene dark glow" id="op"><canvas id="cv"></canvas><div class="numwrap"><div class="big" id="n1">${CFG.ageFrom}</div><div class="big n2" id="n2">${CFG.ageTo}</div></div>
+    <div class="hb"><div class="hbt">${[...'HAPPY BIRTHDAY'].map(l => `<span class="hbl">${l === ' ' ? '&nbsp;' : l}</span>`).join('')}</div><div class="hbn">${CFG.name}</div></div><div class="hint" id="th">Tap anywhere</div></div>`);
+  ctl(null);
+  const cv = $('cv'), cx = cv.getContext('2d'); let W, H, ps = [], raf;
+  const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; fit();
+  addEventListener('resize', fit); cleanup.push(() => removeEventListener('resize', fit));
+  const emit = (x, y, n, spd = 1, hue = 25) => { if (RM) return;
+    for (let i = 0; i < n; i++) ps.push({x, y, vx: (Math.random() - .5) * 2 * spd, vy: -(Math.random() * 2.5 + .5) * spd, l: 1, s: Math.random() * 2.5 + .8, h: hue + Math.random() * 25}); };
+  const loop = () => { cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    if (Math.random() < .12) emit(Math.random() * W, H, 1, .5, 40);   // subtle ambient sparks
+    ps = ps.filter(p => p.l > 0);
+    for (const p of ps) { p.x += p.vx + Math.sin(p.y / 30) * .4; p.y += p.vy; p.l -= .012; cx.fillStyle = `hsla(${p.h},100%,60%,${p.l})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); }
+    raf = requestAnimationFrame(loop); };
+  loop(); cleanup.push(() => cancelAnimationFrame(raf));
+  let started = 0;
+  $('op').onclick = () => { if (started) return; started = 1;
+    gsap.to('#th', {opacity: 0, duration: .3});
+    const n1 = $('n1'), r = n1.getBoundingClientRect(), st = {m: -20}; n1.classList.add('burn');
+    gsap.timeline()
+      .to(n1, {color: '#ffb347', textShadow: '0 0 40px #ff6a00,0 0 90px #ff2d00', duration: .8})
+      .to(st, {m: 100, duration: 2.6, ease: 'power1.in', onUpdate: () => { n1.style.setProperty('--m', st.m + '%');
+          emit(r.left + Math.random() * r.width, r.bottom - (st.m / 100) * r.height, 6, 1.2); }}, '-=.3')
+      .set(n1, {display: 'none'})
+      .fromTo('#n2', {opacity: 0, scale: .4, filter: 'blur(20px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'back.out(1.6)'})
+      .add(() => { for (let i = 0; i < 70; i++) emit(W / 2 + (Math.random() - .5) * 320, H / 2, 1, 2.2, 45); })
+      .to('#n2', {yPercent: -28, scale: .75, duration: 1, ease: 'power2.inOut'}, '+=.5')
+      .fromTo('.hbl', {y: 30, opacity: 0}, {y: 0, opacity: 1, stagger: .05, duration: .6}, '-=.3')
+      .to('.hbn', {opacity: 1, duration: 1})
+      .add(() => ctl('Continue')); };
+}
+
+function landing() {
+  const PATH = 'M0,440 C200,470 380,430 520,380 C700,320 620,120 500,120 C380,120 380,300 520,330 C650,350 800,300 1000,230';
+  show(`<div class="scene light"><div class="h"><div class="h1">Happy</div><div class="h1 b">Birthday</div><div class="h1 o">${CFG.name}</div><p>${CFG.blurb}</p></div>
+    <svg class="hide" viewBox="0 0 1000 500"><path id="pth" d="${PATH}"/></svg><div class="journey" id="jr"></div><div class="hint">Tap a photo to bring it to life</div></div>`);
+  ctl('Continue');
+  const p = $('pth'), L = p.getTotalLength(), N = Math.min(60, Math.max(34, NP)); let h = '';
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1) * L, a = p.getPointAtLength(t), b = p.getPointAtLength(Math.min(L, t + 2));
+    const rot = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + (i % 2 ? 6 : -6);
+    h += im(P(i % NP + 1), 'tile', `--i:${i};left:${a.x / 10}%;top:${a.y / 5}%;transform:translate(-50%,-50%) rotate(${rot}deg)`);
+  }
+  $('jr').innerHTML = h; $('jr').style.setProperty('--k', Math.min(1, 34 / N));
+  $('jr').onclick = e => { const t = e.target.closest('.tile'); if (t) t.classList.toggle('on'); };   // each photo is independent
+  gsap.from('.h > *', {y: 40, opacity: 0, stagger: .2, duration: .9, ease: 'power3.out'});
+}
+
+function room() {   // 360° cylindrical memory room (CSS 3D)
+  const n = Math.min(24, Math.max(12, NP)), w = Math.min(190, innerWidth * .34), r = (w / 2) / Math.tan(Math.PI / n) * 1.12, hh = w * 1.3, PP = Math.round(r * 1.1);
+  show(`<div class="scene dark room" id="rm"><div class="cam" style="perspective:${PP}px"><div class="cyl" id="cy">
+    <div class="floor" style="width:${r * 2.6}px;height:${r * 2.6}px;margin:${-r * 1.3}px 0 0 ${-r * 1.3}px;transform:rotateX(90deg) translateZ(${-hh * .62}px)"></div>
+    ${Array.from({length: n}, (_, i) => `<div class="rp" data-i="${i}" style="width:${w}px;height:${hh}px;margin:${-hh / 2}px 0 0 ${-w / 2}px;transform:rotateY(${i * 360 / n}deg) translateZ(${-r}px)">${im(P(i + 1))}<em>${CFG.captions[i] || ''}</em></div>`).join('')}
+    </div></div><div class="hint">Drag or swipe to look around · tap a photo to enlarge</div><div class="lb" id="lb"></div></div>`);
+  ctl('Continue');
+  const cy = $('cy'), rm = $('rm'), lb = $('lb'), ps = [...document.querySelectorAll('.rp')];
+  let rot = 0, pitch = 0, vel = 0, down = 0, lx = 0, moved = 0;
+  const tick = () => { if (!down && Math.abs(vel) > .01) { rot += vel; vel *= .94; }
+    cy.style.transform = `translateZ(${PP}px) rotateX(${pitch}deg) rotateY(${rot}deg)`;
+    ps.forEach((el, i) => { const c = Math.cos((i * 360 / n + rot) * Math.PI / 180); el.style.filter = `brightness(${.3 + .7 * Math.max(0, c)})`; }); };   // ambient light
+  gsap.ticker.add(tick); cleanup.push(() => gsap.ticker.remove(tick));
+  rm.onpointerdown = e => { if (lb.classList.contains('show')) return; down = 1; moved = 0; lx = e.clientX; vel = 0; rm.setPointerCapture(e.pointerId); };
+  rm.onpointermove = e => { if (down) { const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); rot += dx * .3; vel = dx * .3; }
+    else if (e.pointerType === 'mouse') pitch = (e.clientY / innerHeight - .5) * -10; };   // subtle parallax
+  rm.onpointerup = e => { if (!down) return; down = 0; if (moved > 6) return;
+    const p = document.elementFromPoint(e.clientX, e.clientY)?.closest('.rp'); if (!p) return;
+    const src = p.querySelector('img').getAttribute('src');
+    lb.innerHTML = `${im(src || '')}<p>${p.querySelector('em').textContent}</p>`; lb.classList.add('show'); };
+  lb.onclick = () => lb.classList.remove('show');
+}
+
+function scrapbook() {
+  const lv = [['cover', 'page1'], ['page2', 'page3'], ['page4', 'page5']]; let idx = 0, busy = 0;
+  // ===== .jpeg SUPPORT (NEW): each image is tried as .jpg, then .jpeg, .png, .webp (and capital letters) =====
+  const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG'];
+  const sbImg = n => `<img src="assets/scrapbook/${n}.${EXT[0]}" data-n="${n}" data-e="0" draggable="false">`;
+  show(`<div class="scene dark persp" id="sb"><div class="ground"></div><div class="book" id="bk"><div class="base back"></div>
+    ${lv.map((l, i) => `<div class="leaf" id="lf${i}"><div class="face f">${sbImg(l[0])}<b class="sh"></b></div><div class="face k">${sbImg(l[1])}<b class="sh"></b></div></div>`).join('')}</div>
+    <div class="hint">Tap right / left side or swipe to turn pages</div></div>`);
+  $('sb').addEventListener('error', ev => {            // runs when an image path fails: try the next extension
+    const t = ev.target; if (!t || t.tagName !== 'IMG' || !t.dataset.n) return;
+    const e = +t.dataset.e + 1;
+    if (e < EXT.length) { t.dataset.e = e; t.src = `assets/scrapbook/${t.dataset.n}.${EXT[e]}`; }
+    else { t.removeAttribute('src'); t.classList.add('missing'); console.warn('Scrapbook image missing: assets/scrapbook/' + t.dataset.n + '.jpg / .jpeg'); }
+  }, true);
+  // ===== END .jpeg SUPPORT =====
+  ctl('Continue'); gsap.set('#bk', {rotationX: 8});
+  const snd = new Audio('assets/flip.mp3'); let ok = true; snd.onerror = () => ok = false;   // plays only if assets/flip.mp3 exists
+  const z = () => lv.forEach((_, i) => $('lf' + i).style.zIndex = i < idx ? 10 + i : 10 + lv.length - i); z();
+  const turn = d => { const i = d > 0 ? idx : idx - 1; if (busy || i < 0 || i >= lv.length) return; busy = 1;
+    const el = $('lf' + i); el.style.zIndex = 50; if (ok) { snd.currentTime = 0; snd.play().catch(() => {}); }
+    gsap.timeline({onComplete: () => { idx += d; z(); busy = 0; }})
+      .to(el, {rotateY: d > 0 ? -180 : 0, duration: 1.1, ease: 'power2.inOut'}, 0)
+      .to(el.querySelectorAll('.sh'), {opacity: .65, duration: .55, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 0)   // shadow while bending
+      .to(el, {skewY: d > 0 ? -3 : 3, duration: .55, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 0)
+      .to('#bk', {xPercent: idx + d === 0 ? 0 : 50, duration: 1.1, ease: 'power2.inOut'}, 0); };
+  let sx = 0;
+  $('sb').onpointerdown = e => sx = e.clientX;
+  $('sb').onpointerup = e => { if (e.target.closest('#ui')) return; const dx = e.clientX - sx;
+    if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); else turn(e.clientX > innerWidth / 2 ? 1 : -1); };
+}
+
+function floating() {
+  const FP = [[10,15,8],[70,12,-10],[40,35,5],[15,60,-7],[75,55,12],[50,75,-4],[30,8,-12],[88,78,6]];
+  show(`<div class="scene dark stars">${FP.map((f, i) => im(P(Math.round(i * NP / 8) + 1), 'fp', `left:${f[0]}%;top:${f[1]}%;width:${9 * (.6 + (i % 3) * .4)}vw;transform:rotate(${f[2]}deg)`)).join('')}</div>`);
+  ctl('Continue');
+  gsap.from('.fp', {opacity: 0, scale: .2, stagger: .25, duration: 1});
+  document.querySelectorAll('.fp').forEach((e, i) => gsap.to(e, {y: i % 2 ? -30 : 30, rotation: `+=${i % 2 ? 8 : -8}`, duration: 2.5 + i * .2, yoyo: true, repeat: -1, ease: 'sine.inOut'}));
+}
+
+function chat() {
+  const c = CFG.chat; let k = 0;
+  show(`<div class="scene chatbg"><div class="phone"><div class="notch"></div><header><b>${c.contact}</b><small>${c.status}</small></header>
+    <div class="msgs"><div class="day">${c.day}</div></div><div class="input"><span>${c.hint}</span><i></i></div></div></div>`);
+  const next = () => { if (k >= c.messages.length) return;
+    document.querySelector('.msgs').insertAdjacentHTML('beforeend', `<div class="bub">${c.messages[k++]}</div>`);
+    ctl(k < c.messages.length ? 'Next message' : null, next); };
+  ctl('Next message', next);   // each message appears only when the visitor taps
+}
+const order = [curtain, opening, landing, room, scrapbook, floating, chat];
+go(0);
+</script>
+
+<audio id="bgm" loop preload="auto">
+  <source src="assets/music/birthday%20song.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+  // One single audio element (#bgm) lives OUTSIDE the scene container, so scene changes never
+  // touch it: it keeps playing, loops forever and never restarts.
+  const a  = document.getElementById('bgm');
+  const mp = document.getElementById('mp');     // floating player (optional)
+  const b  = document.getElementById('mpb');    // its Play/Pause button (optional)
+  if (!a) return;
+  a.loop = true;
+
+  let failed = false;
+
+  // ----- keep the player look in sync (spinning disc + play/pause icon) -----
+  const sync = () => {
+    const on = !a.paused;
+    if (mp) mp.classList.toggle('on', on);
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); }
+  };
+  ['play', 'playing', 'pause', 'ended', 'error'].forEach(ev => a.addEventListener(ev, sync));
+
+  const warn = (why) => console.warn('Music could not play (' + why + '). Check the src path of the audio source: assets/music/birthday%20song.mpeg');
+
+  const tryPlay = () => {
+    if (failed || !a.paused) return;
+    const p = a.play();
+    if (p && typeof p.then === 'function') {
+      p.catch(err => {
+        if (err && err.name === 'NotAllowedError') { sync(); return; }   // browser wants another tap
+        failed = true; detach(); warn(err && err.name ? err.name : 'error'); sync();
+      });
+    }
+    sync();
+  };
+
+  // ----- Play / Pause button -----
+  if (b) b.addEventListener('click', () => {
+    detach();                                   // the visitor is in control now
+    if (a.paused) tryPlay(); else a.pause();
+  });
+
+  // ----- Auto-start on the first tap ("Tap to open" curtain, id "cur") -----
+  function onTap(e) {
+    const t = e.target && e.target.closest ? e.target : null;
+    if (t && t.closest('#mp')) return;          // taps on the player are handled by its own button
+    if (a.paused) tryPlay();                    // curtain tap (or first tap anywhere as a safety net)
+  }
+  function detach() {
+    document.removeEventListener('click', onTap, true);
+    document.removeEventListener('touchend', onTap, true);
+    document.removeEventListener('keydown', onTap, true);
+  }
+  a.addEventListener('playing', detach);        // once music runs, tapping the page never touches it again
+  // Capture phase = runs before the curtain's own click handler, still inside the user's tap.
+  document.addEventListener('click', onTap, true);
+  document.addEventListener('touchend', onTap, true);
+  document.addEventListener('keydown', onTap, true);
+
+  a.addEventListener('ended', () => { a.play().catch(() => {}); });   // safety on top of loop
+  a.addEventListener('error', () => { failed = true; detach(); warn('load error'); sync(); }, true);
+  sync();
+})();
+</script>
+<!-- ================== MUSIC SECTION END ================== -->
+</body></html>

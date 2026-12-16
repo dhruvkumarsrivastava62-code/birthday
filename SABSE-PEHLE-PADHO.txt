@@ -1,0 +1,11 @@
+BIRTHDAY WEBSITE - KAISE USE KARE
+
+1) Photos: apni saari photos assets/photos/ me daalo (naam kuch bhi chalega).
+2) update-photos.bat pe double-click karo (Node.js chahiye; Mac pe terminal me: node make-photos.js).
+   Jab bhi photos add/hata do, ye dobara chalana.
+3) Scrapbook: assets/scrapbook/ me cover.jpg, page1.jpg ... page5.jpg daalo.
+4) Gaana: assets/music/ me MP3 daalo, naam our-song.mp3.
+5) index.html pe double-click karo. Pehle tap pe gaana khud chalega.
+
+Text badalna ho (naam, message, captions, chat): index.html kholo, upar "YAHAN APNA TEXT BADLO" wala hissa edit karo.
+Tip: HEIC (iPhone) photos pehle JPG me convert karo. Bahut badi photos ko ~1200px me resize karo.
